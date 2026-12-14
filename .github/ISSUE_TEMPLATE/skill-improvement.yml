@@ -16,6 +16,7 @@ body:
       description: 本次改进对应的技能模块
       options:
         - write-class-report
+        - make-course-defense-ppt
         - make-a-big-schoolwork-video
         - Other / New Skill
     validations:
