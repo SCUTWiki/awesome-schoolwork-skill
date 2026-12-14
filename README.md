@@ -3,7 +3,7 @@
   <h1>awesome-schoolwork-skill</h1>
   <p>面向华南理工大学与高校课程大作业的 AI 技能集合：把课程论文排版、答辩 PPT 制作与演示视频包装变成开箱即用的标准流程</p>
   <p>
-    <img src="https://img.shields.io/badge/Skills-3_Included-CB2235?style=flat-square" alt="Skills Included" />
+    <img src="https://img.shields.io/badge/Skills-4_Included-CB2235?style=flat-square" alt="Skills Included" />
     <img src="https://img.shields.io/badge/Format-Agent_Skills-EC3D42?style=flat-square" alt="Agent Skills Format" />
     <img src="https://img.shields.io/badge/Style-SCUT_Academic-0070C0?style=flat-square" alt="SCUT Academic Style" />
     <img src="https://img.shields.io/badge/Platform-Windows-1B2234?style=flat-square" alt="Windows Platform" />
@@ -24,13 +24,14 @@
 
 ## 做了什么
 
-仓库目前收录三个面向核心大作业交付场景的端到端技能，后续将持续扩充更多高频课程任务：
+仓库目前收录四个核心技能（涵盖三大作业交付场景及新技能贡献工作流），后续将持续扩充更多高频课程任务：
 
 | 技能模块 | 核心体验 | 你能得到什么 |
 | :--- | :--- | :--- |
 | **[write-class-report](skills/write-class-report/SKILL.md)** | 收集课程要求、模板、PPT 与代码提交记录，按规范撰写正文、绘制学术配图并自动排版 | 带官方封面与原生三级目录的 `.docx` 课程报告、三线表、300 DPI 黑白友好配图，以及逐页渲染核验的 PDF 版面预览 |
 | **[make-course-defense-ppt](skills/make-course-defense-ppt/SKILL.md)** | 先对齐汇报目标与故事板，套用华工蓝白学术模板编写克制短句、匹配图表比例与平滑切换动画 | 目录与顶栏严格一致的 `.pptx` 答辩演示稿、带 `!!` 与 `creationId` 的垂直平滑动画，以及 PowerPoint 真机逐页导出核验图 |
 | **[make-a-big-schoolwork-video](skills/make-a-big-schoolwork-video/SKILL.md)** | 自动扫描录屏与作业要求，先输出简洁剪辑稿由你确认，再以音频为主轴合成章节转场、命令条、源码窗口与字幕 | 符合时长与体积上限的 1080p MP4 成片、独立高清封面图、可开关软字幕与 `.srt` 文件，以及带点击书签的 MP4 章节 |
+| **[write-scut-skill](skills/write-scut-skill/SKILL.md)** | 参照 `/learn` 提案先审后写流程，用完整不缩写命名与渐进式结构沉淀新技能，自动脱敏、校验并辅助提交 PR | 规范的 `SKILL.md` 与模块化子目录、内置 Step 6 本地/Issue 进化闭环，以及自动化的分支提交与 GitHub PR 创建流程 |
 
 ---
 
@@ -71,6 +72,7 @@ npx skills add SCUTWiki/awesome-schoolwork-skill
 npx skills add SCUTWiki/awesome-schoolwork-skill --skill write-class-report
 npx skills add SCUTWiki/awesome-schoolwork-skill --skill make-course-defense-ppt
 npx skills add SCUTWiki/awesome-schoolwork-skill --skill make-a-big-schoolwork-video
+npx skills add SCUTWiki/awesome-schoolwork-skill --skill write-scut-skill
 ```
 
 ### 方式二：手动克隆仓库
@@ -79,13 +81,14 @@ npx skills add SCUTWiki/awesome-schoolwork-skill --skill make-a-big-schoolwork-v
 git clone git@github.com:SCUTWiki/awesome-schoolwork-skill.git
 ```
 
-将 `skills/write-class-report`、`skills/make-course-defense-ppt` 或 `skills/make-a-big-schoolwork-video` 复制到你所使用的 AI 助手技能目录中即可启用。
+将 `skills/` 下所需的技能目录复制到你所使用的 AI 助手技能目录中即可启用。
 
 ### 环境准备
 
 - **使用 `write-class-report`**：推荐在 Windows 环境下安装 Microsoft Word 与 Python，并配备 `python-docx`、`python-pptx`、`matplotlib`、`Pillow`、`pypdfium2` 与 `pywin32`。
 - **使用 `make-course-defense-ppt`**：推荐在 Windows 环境下安装 Microsoft PowerPoint 与 Python，并配备 `python-pptx` 与 `lxml`（如需精确渲染 SVG 实验图表可搭配 Playwright）。
 - **使用 `make-a-big-schoolwork-video`**：需要安装 FFmpeg，并在 Python 环境中配备 `opencv-python`、`Pillow` 与 `numpy`。
+- **使用 `write-scut-skill`**：推荐安装 Git 与 GitHub CLI（`gh`）并完成登录，以便 AI 自动完成分支推送与 PR 提交。
 
 ### 日常使用示例
 
@@ -94,6 +97,7 @@ git clone git@github.com:SCUTWiki/awesome-schoolwork-skill.git
 - 撰写课程报告：`请用 $write-class-report，结合当前目录的代码、实验结果和答辩 PPT，帮我写一份课程设计报告。`
 - 制作答辩 PPT：`请用 $make-course-defense-ppt，结合当前目录的项目文档、实验结果和界面截图，帮我做一份 8 分钟课程答辩 PPT。`
 - 包装演示视频：`请用 $make-a-big-schoolwork-video，把当前目录的原始录屏包装成 5 分钟以内、体积控制在 50 MB 以内的大作业演示视频。`
+- 沉淀并贡献新技能：`请用 $write-scut-skill，把我们刚才总结的课程实验画图流程沉淀成一个新技能，并自动提 PR 到仓库。`
 
 ### 仓库结构与文档入口
 
@@ -110,10 +114,12 @@ awesome-schoolwork-skill/
     │   ├── SKILL.md
     │   ├── references/
     │   └── scripts/
-    └── make-a-big-schoolwork-video/
-        ├── SKILL.md
-        ├── references/
-        └── scripts/inspect_inputs.py
+    ├── make-a-big-schoolwork-video/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   └── scripts/inspect_inputs.py
+    └── write-scut-skill/
+        └── SKILL.md
 ```
 
 深入了解各技能的完整工作流与参考规范：
@@ -126,6 +132,7 @@ awesome-schoolwork-skill/
 - 演示视频技能主文档：[skills/make-a-big-schoolwork-video/SKILL.md](skills/make-a-big-schoolwork-video/SKILL.md)
 - 视频制作与校验流水线：[skills/make-a-big-schoolwork-video/references/pipeline_spec.md](skills/make-a-big-schoolwork-video/references/pipeline_spec.md)
 - 华工蓝白视觉风格指南：[skills/make-a-big-schoolwork-video/references/styles/scut-blue-white/style_guide.md](skills/make-a-big-schoolwork-video/references/styles/scut-blue-white/style_guide.md)
+- 新技能编写与 PR 贡献指南：[skills/write-scut-skill/SKILL.md](skills/write-scut-skill/SKILL.md)
 
 ---
 
