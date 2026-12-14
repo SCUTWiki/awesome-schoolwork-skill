@@ -1,0 +1,86 @@
+name: "💡 Skill 改进建议 / Skill Improvement"
+description: "提交脱敏后的技能规则补充、排错经验、模板兼容修复或风格优化建议（便于维护者与 AI 审阅合并）"
+title: "[Skill Improvement]: "
+labels: ["skill-improvement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢贡献经验！本模板结构专用于帮助维护者及 AI 审阅工具快速评估是否将改动合并入 `SCUTWiki/awesome-schoolwork-skill`。
+        **请务必先完成脱敏**：不要包含个人姓名、学号、具体课程/项目名称、私密截图或原始作业数据。
+
+  - type: dropdown
+    id: target_skill
+    attributes:
+      label: 目标技能 / Target Skill
+      description: 本次改进对应的技能模块
+      options:
+        - write-class-report
+        - make-a-big-schoolwork-video
+        - Other / New Skill
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_scope
+    attributes:
+      label: 改动类型 / Change Scope
+      description: 建议合入仓库的目标位置或性质
+      options:
+        - "General workflow / writing / editing rule (SKILL.md)"
+        - "Troubleshooting fix / template or environment quirk (troubleshooting/ or references/)"
+        - "Style / layout / template asset improvement"
+        - "Bug report only (no patch yet)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 当前问题 / Current Problem
+      description: 遇到了什么缺失、报错、排版/剪辑异常或流程痛点？请说明复现条件（保持脱敏）。
+      placeholder: |
+        例如：在 Word 2021 + pywin32 环境下生成三级目录时，若模板正文起始样式被修改过，目录页码未自动更新……
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议改进 / Proposed Improvement
+      description: 希望新增、修改或删除哪条规则/步骤，以及预期达到的效果。
+      placeholder: |
+        例如：建议在 write-class-report/troubleshooting/ 新增条目，并在 SKILL.md Step 4 补充刷新域代码前的检查步骤……
+    validations:
+      required: true
+
+  - type: textarea
+    id: materials
+    attributes:
+      label: 改进材料 / Supporting Materials (Sanitized)
+      description: 可直接用于合并的脱敏文本片段、diff、报错日志、命令或参数说明。
+      placeholder: |
+        请粘贴脱敏后的 Markdown 规则片段、代码补丁或报错摘要（可用 ```markdown 或 ```diff 代码块）：
+    validations:
+      required: true
+
+  - type: textarea
+    id: ai_review_notes
+    attributes:
+      label: 通用性评估 / Generalizability Notes (Optional)
+      description: 为什么该改进具有跨课程/跨用户通用性（而非单次作业的个人偏好）？是否依赖特定 OS / Office / FFmpeg 版本？
+      placeholder: |
+        - 适用范围：所有使用学校 .docx 模板的用户 / Windows + Word COM 环境
+        - 副作用评估：无破坏性变更，仅增加前置校验
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认 / Pre-submission Checklist
+      options:
+        - label: "已彻底脱敏：不包含个人姓名、学号、课程/项目名、私密截图或业务数据 / Fully sanitized (no PII, course names, or private data)"
+          required: true
+        - label: "具备通用价值：适用于多数同学或特定共性场景，而非单次作业的个人审美偏好 / Generally applicable beyond a single personal preference"
+          required: true
