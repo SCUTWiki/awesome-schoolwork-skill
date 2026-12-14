@@ -18,6 +18,7 @@ body:
         - write-class-report
         - make-course-defense-ppt
         - make-a-big-schoolwork-video
+        - write-scut-skill
         - Other / New Skill
     validations:
       required: true
